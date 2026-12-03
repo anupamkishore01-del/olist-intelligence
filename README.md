@@ -20,6 +20,9 @@ An interactive Power BI dashboard with 3 report pages, 23 visuals and 14 DAX mea
 
 [Download Power BI Dashboard (.pbix)](powerbi/Olist_Delivery_Report.pbix)
 
+
+[Excel analysis workbook (formula-driven summary and charts)](powerbi/Olist_Excel_Analysis.xlsx)
+
 The separate PDF report was generated using Python, not Power BI.
 
 ## Business Recommendations
