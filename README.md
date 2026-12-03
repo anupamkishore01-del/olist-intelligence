@@ -10,12 +10,24 @@ Delivered orders only (96,470). These show association, not causation.
 - **Only 3.0% of customers order again** (2+ delivered orders by customer_unique_id).
 - **Top 20% of customers = 56.6% of revenue.**
 
-## BI report (Power BI)
-`powerbi/` has a 3-page report: revenue trend, on-time rate, review score by delay, and late rate by state.
-- `powerbi/report/Olist_Delivery_Report.pdf` and `powerbi/screenshots/page1-3.png`
-- `powerbi/data/*.csv` are the small tables the Power BI report reads
-- `powerbi/BUILD_IN_POWER_BI.md` is the step-by-step guide to rebuild it in Power BI Desktop and save the `.pbix` into `powerbi/report/`
-- `python3 powerbi/build_report.py <folder-with-the-CSVs>` regenerates the PDF, screenshots and CSVs
+## Interactive Power BI Dashboard
+
+An interactive Power BI dashboard with 3 report pages, 23 visuals and 14 DAX measures.
+
+- **Revenue & Delivery:** Monthly revenue trends, order volume and delivery performance.
+- **Reviews & Delay:** On-time orders averaged 4.28 versus 2.26 for late orders in the dashboard dataset.
+- **State Delivery Risk:** Interactive state filters and ranked late-delivery rates.
+
+[Download Power BI Dashboard (.pbix)](powerbi/Olist_Delivery_Report.pbix)
+
+The separate PDF report was generated using Python, not Power BI.
+
+## Business Recommendations
+
+- Prioritise delivery reliability in AL (21.4%), MA (17.4%) and SE (15.2%).
+- Investigate seller performance and delivery-date accuracy.
+- Longer delivery delays are associated with lower customer ratings, not necessarily causation.
+
 
 ## Pages
 Overview, Delivery (date/state/seller filters, RANK seller table), Retention (cohort heatmap, RFM, top-20% revenue, frequency), SQL Analysis (7 documented queries), Data Management (table counts, nulls, connection status), Docs. CSV downloads at /api/export?r=states|sellers|rfm.
