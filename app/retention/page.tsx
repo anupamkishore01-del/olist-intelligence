@@ -42,5 +42,5 @@ export default async function Retention() {
         <p className="text-xs text-slate-500">Cohort = month of first delivered purchase, by customer_unique_id. RFM: recency and monetary scored 1-5 by quintile; frequency 1 / 2 / 3+ orders.</p>
       </div>
     );
-  } catch (e: any) { return <ErrorBox msg={e.message} />; }
+  } catch (e) { console.error(e); return <ErrorBox msg="The database could not be reached. Please try again later." />; }
 }

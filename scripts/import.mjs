@@ -1,5 +1,6 @@
 // Loads the 9 Olist CSVs. Safe to re-run: duplicates are skipped (ON CONFLICT DO NOTHING).
 import 'dotenv/config';
+import { sslConfig } from './ssl.mjs';
 import fs from 'node:fs';
 import { pipeline } from 'node:stream/promises';
 import pg from 'pg';
@@ -19,7 +20,7 @@ const FILES = [
   ['olist_order_reviews_dataset.csv', 'order_reviews'],
 ];
 
-const client = new pg.Client({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false } });
+const client = new pg.Client({ connectionString: process.env.DATABASE_URL, ssl: sslConfig() });
 await client.connect();
 
 for (const [file, table] of FILES) {

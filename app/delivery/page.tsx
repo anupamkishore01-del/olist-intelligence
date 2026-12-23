@@ -3,8 +3,8 @@ import { BarC } from "@/components/Charts";
 import { Kpi, Card, ErrorBox, Empty, n } from "@/components/ui";
 export const dynamic = "force-dynamic";
 type SP = { from?: string; to?: string; state?: string; seller?: string };
-export default async function Delivery({ searchParams }: { searchParams: SP }) {
-  const { from, to, state, seller } = searchParams;
+export default async function Delivery({ searchParams }: { searchParams: Promise<SP> }) {
+  const { from, to, state, seller } = await searchParams;
   const p: any[] = []; const c = ["true"];
   if (from) { p.push(from); c.push(`d.purchased_at >= $${p.length}::date`); }
   if (to) { p.push(to); c.push(`d.purchased_at < ($${p.length}::date + 1)`); }
@@ -55,5 +55,5 @@ export default async function Delivery({ searchParams }: { searchParams: SP }) {
         </>)}
       </div>
     );
-  } catch (e: any) { return <ErrorBox msg={e.message} />; }
+  } catch (e) { console.error(e); return <ErrorBox msg="The database could not be reached. Please try again later." />; }
 }

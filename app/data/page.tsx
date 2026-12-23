@@ -21,7 +21,7 @@ export default async function DataPage() {
             <td className="text-xs text-slate-400">{i.total === 0 ? "Empty: import needed" : i.nulls.length ? i.nulls.map(([k, v]) => `${k}: ${n(v as number)}`).join(", ") : "none"}</td></tr>)}</tbody></table>
         <p className="mt-2 text-xs text-slate-500">Duplicates: primary keys block duplicate rows, and the import skips rows that already exist, so re-running it is safe. Expect about 99,441 orders and 112,650 order items.</p>
       </Card></>);
-  } catch (e: any) { body = <ErrorBox msg={e.message} />; }
+  } catch (e) { console.error(e); body = <ErrorBox msg="The database could not be reached. Please try again later." />; }
   return (
     <div className="space-y-6"><h1 className="text-xl font-semibold">Data management</h1>{body}
       <Card title="Guided CSV import (run on your computer, not in the browser)">

@@ -1,5 +1,5 @@
 # OLIST INTELLIGENCE - E-commerce Delivery & Customer Retention Analytics
-Full-stack analytics site on the Olist Brazilian e-commerce dataset (Next.js 14, TypeScript, Tailwind, Recharts, Supabase PostgreSQL, SQL views, Playwright).
+Full-stack analytics site on the Olist Brazilian e-commerce dataset (Next.js 15, TypeScript, Tailwind, Recharts, Supabase PostgreSQL, SQL views, Playwright).
 Question: do late deliveries relate to poor reviews and fewer repeat purchases? Which states and sellers deliver worst?
 
 ## Key findings
@@ -52,3 +52,9 @@ Overview, Delivery (date/state/seller filters, RANK seller table), Retention (co
 
 ## Definitions
 Revenue = sum(order_items.price), freight excluded. Delivered orders only. Delay = delivered date - estimated date; late if > 0. Repeat = 2+ delivered orders by customer_unique_id. Cohort = first delivered purchase month. Findings show association, not causation.
+
+## Security notes
+- **Database TLS is verified by default.** Supabase's pooler uses a certificate signed by Supabase's own CA, so set `DATABASE_SSL_CA` (PEM or base64-encoded PEM from Supabase > Project Settings > Database > SSL configuration). `DATABASE_SSL_INSECURE=true` disables verification and is for local development only.
+- **Row Level Security:** `supabase/migrations/003_enable_rls.sql` enables deny-by-default RLS and revokes Data API (`anon`/`authenticated`) access. The app connects via `DATABASE_URL` (bypasses RLS), so nothing breaks. Apply it with `npm run db:migrate` or in the Supabase SQL editor.
+- **Optional login:** set both `DASHBOARD_USER` and `DASHBOARD_PASSWORD` to require HTTP Basic Auth for all pages and CSV exports. Unset = public demo (fine for this public dataset; set them before using non-public data). CSV exports are rate-limited and export a hashed `seller_id_hash` instead of raw seller IDs.
+- Never commit `.env` (`.gitignore` covers `.env*` except `.env.example`).
