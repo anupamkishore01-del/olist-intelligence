@@ -33,5 +33,5 @@ export default async function Overview() {
         </div>
       </div>
     );
-  } catch (e: any) { return <ErrorBox msg={e.message} />; }
+  } catch (e) { console.error(e); return <ErrorBox msg="The database could not be reached. Please try again later." />; }
 }
